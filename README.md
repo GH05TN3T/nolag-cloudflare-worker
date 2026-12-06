@@ -33,7 +33,7 @@ el build command `npm test` y gestiona el despliegue automático en Cloudflare.
 ## Conectar GitHub con Cloudflare
 
 1. En Cloudflare abre **Workers & Pages** y crea/conecta un **Worker** con tu
-   repositorio GitHub. Usa el nombre **`nolag-antidump-edge`**, igual al campo
+   repositorio GitHub. Usa el nombre **`nolag-cloudflare-worker`**, igual al campo
    `name` de `wrangler.jsonc`.
 2. Selecciona `main` como rama de producción. Configura:
 
@@ -50,11 +50,11 @@ el build command `npm test` y gestiona el despliegue automático en Cloudflare.
 3. Despliega. Wrangler aplica la Route que incluye la configuración:
 
    ```text
-   antidump.ciphermode.net/servers/13/files/*
+   antidump.nolagnetwork.net/servers/13/files/*
    ```
 
    En **Settings → Domains & Routes**, confirma esa Route y la zona
-   `ciphermode.net`. El patrón cubre HTTP y HTTPS.
+   `nolagnetwork.net`. El patrón cubre HTTP y HTTPS.
 
 4. En **Settings → Variables and Secrets**, añade **`NOLAG_API_KEY` como Secret
    de runtime**. Obtén el valor de **GHOSTNETWORKS → Config FiveM → Config
@@ -73,9 +73,9 @@ el flujo de Worker para que Cloudflare utilice Wrangler y la Route.
 
 | Variable | Valor |
 |---|---|
-| `NOLAG_HOST` | `antidump.ciphermode.net` |
+| `NOLAG_HOST` | `antidump.nolagnetwork.net` |
 | `NOLAG_SERVER_ID` | `13` |
-| `NOLAG_PANEL_URL` | `https://panel.ciphermode.net` |
+| `NOLAG_PANEL_URL` | `https://panel.nolagnetwork.net` |
 | `NOLAG_API_KEY` | Secret añadido en Cloudflare |
 
 Para otro registro, modifica la Route y `NOLAG_SERVER_ID` en `wrangler.jsonc`
@@ -87,13 +87,13 @@ añade el Worker delante del origen existente; utiliza ese mismo hostname y
 su zona, sin asignarlo como Custom Domain del Worker. El Tunnel debe estar
 activo y NOLAG debe seguir accesible por esa ruta.
 
-Publica `antidump.ciphermode.net` en el Tunnel hacia `http://127.0.0.1:8080`,
-con HTTP Host Header `antidump.ciphermode.net`. Verifica que `/health` devuelva
+Publica `antidump.nolagnetwork.net` en el Tunnel hacia `http://127.0.0.1:8080`,
+con HTTP Host Header `antidump.nolagnetwork.net`. Verifica que `/health` devuelva
 el JSON de NOLAG con estado 200; un 522 requiere corregir DNS/Tunnel al origen.
 
-El panel y los reportes se publican en `https://panel.ciphermode.net/`.
+El panel y los reportes se publican en `https://panel.nolagnetwork.net/`.
 Publica también ese hostname en el Tunnel hacia `http://127.0.0.1:8080`, con
-HTTP Host Header `panel.ciphermode.net`. La Route del Worker solo intercepta
+HTTP Host Header `panel.nolagnetwork.net`. La Route del Worker solo intercepta
 las descargas `/servers/13/files/*`, no el panel ni sus APIs.
 
 La variable opcional `NOLAG_HOST_ALIASES` permite filtrar otros hostnames
